@@ -5,6 +5,6 @@ pandas
 silero-vad
 ffmpeg-python
 python-multipart
-torch==2.2.2+cpu
-torchaudio==2.2.2+cpu
+torch==2.10.0+cpu
+torchaudio==2.10.0+cpu
 --extra-index-url https://download.pytorch.org/whl/cpu
