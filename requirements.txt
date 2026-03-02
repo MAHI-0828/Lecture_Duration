@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+pandas
+torch
+torchaudio
+silero-vad
+ffmpeg-python
+python-multipart

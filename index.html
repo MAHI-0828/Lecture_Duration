@@ -1,0 +1,36 @@
+<html>
+<body>
+<h2>Upload Lecture CSV</h2>
+
+<input type="file" id="file">
+<button onclick="upload()">Upload</button>
+
+<p id="status"></p>
+
+<script>
+async function upload(){
+  const f=document.getElementById("file").files[0]
+  const form=new FormData()
+  form.append("file",f)
+
+  const r=await fetch("/upload",{method:"POST",body:form})
+  const j=await r.json()
+  poll(j.job_id)
+}
+
+async function poll(id){
+  const s=document.getElementById("status")
+  const i=setInterval(async()=>{
+    const r=await fetch("/status/"+id)
+    const j=await r.json()
+    s.innerText=`Processing ${j.done}/${j.total}`
+
+    if(j.done==j.total){
+      clearInterval(i)
+      window.location="/download/"+id
+    }
+  },3000)
+}
+</script>
+</body>
+</html>
