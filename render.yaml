@@ -4,5 +4,5 @@ services:
     env: python
     buildCommand: |
       pip install -r requirements.txt
-      apt-get update && apt-get install -y ffmpeg
-    startCommand: uvicorn app:app --host 0.0.0.0 --port 10000
+      bash install_ffmpeg.sh
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
